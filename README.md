@@ -10,6 +10,7 @@
 | [skill-learning](./skill-learning) | 看懂一个 skill，并判断它值不值得学。依次答四问：这是个什么东西 / 你可以怎么用它 / 它靠不靠谱 / 我能学走什么——第四问只对判为「值得」的才做。带两个脚本：`count.py` 数规矩取证，`render.py` 按行号切原文、渲染长卷并做交付前硬检查。 |
 | [skill-anatomist-v3](./skill-anatomist-v3) | 面向初学者的 Skill 解剖教授：先讲清什么时候用、怎么用和会得到什么，再解释设计因果，最后对 `SKILL.md` 做全文逐段翻译与教授批注。 |
 | [xm](./xm) | 把同一个任务并行交给本机的 Codex、Gemini（agy）和 Claude Code，保存完整答卷，并支持重复采样与匿名对照评判。 |
+| [conversation-organizer](./conversation-organizer) | 跨 Antigravity / Codex / Claude Code / WorkBuddy 的通用对话命名规整 Skill。零第三方依赖、不写死本地路径（支持指纹验证与动态寻址），支持多轮上下文分析、`【分类】` 统一重命名、进程锁检测与自动备份。 |
 
 ## 安装
 
