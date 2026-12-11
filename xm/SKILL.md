@@ -1,6 +1,6 @@
 ---
 name: xm
-description: "把一件事交给本机的其他 AI CLI(codex / agy-Gemini / claude)非交互地跑,可以一家、也可以多家并发跑同一题做对照,或同一家跑多遍看方差。**手动触发,绝不主动使用**:只有当用户明确要把事情派出去时才用(「用 codex 跑一下」「三家都问一遍」「让它们各写一版对比」「同一题跑三遍看稳不稳」「/xm …」)。用户只是在谈论这些模型或工具、句子里恰好出现 codex/gemini/claude 而没有让你去调用,不要用;你自己觉得「找个模型对一下更稳」也不要用。"
+description: "把一件事交给本机的其他 AI CLI(codex / agy-Gemini / claude)非交互地跑,可以一家、也可以多家并发跑同一题做对照,或同一家跑多遍看方差。**手动触发,绝不主动使用**:只有当用户明确要把事情派出去时才用(「用 codex 跑一下」「三家都问一遍」「让它们各写一版对比」「同一题跑三遍看稳不稳」「让 codex 画一张图」「/xm …」)。用户只是在谈论这些模型或工具、句子里恰好出现 codex/gemini/claude 而没有让你去调用,不要用;你自己觉得「找个模型对一下更稳」也不要用。"
 argument-hint: "<要派出去的任务> [给谁]"
 ---
 
@@ -95,6 +95,15 @@ xm run -a claude \
 | `--dry-run` | 只打印计划 |
 | `--human` | 人读摘要;不给就是 JSON(给程序用) |
 
+## 三点三、要生图就派给 codex
+
+用户说「让 codex 画」「用 codex 生图」时,**先读 `references/imagegen.md`** 再动手。要点:
+
+- 任务书里写明用 `$imagegen` 技能;尺寸写在文字里,参考图最多 5 张
+- 模型从低档试起(`gpt-6-luna` + `low`),推理强度在命令里写明
+- 图不在 `out.md` 里,按 session id 去 `~/.codex/generated_images/` 捞
+- 生图另有 24 小时张数限额,撞到 `usage_limit_reached` 就停
+
 ## 三点五、要做对照评判就用 `xm judge`
 
 用户说「让它俩比一下」「哪个写得好」「做个双盲」时:
@@ -156,6 +165,7 @@ manifest 里每条结果还带 `checks`:`process_ok` / `answer_present` /
 要细节时才读,别一上来全加载:
 
 - `references/codex.md` —— stdin 死锁、git 检查、沙箱三档
+- `references/imagegen.md` —— 用 Codex 生图:任务书写法、收图、模型档位、额度
 - `references/agy.md` —— prompt 必须贴着 `-p=`、模型名两种写法、登录报错其实是网络问题
 - `references/claude.md` —— CLAUDE.md 污染、`--bare` 为什么不能用
 

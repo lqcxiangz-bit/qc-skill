@@ -111,6 +111,11 @@ xm run -a codex --gate answer_present -f task.md --human
 失败时 reason 前面会标出是哪条没过,例如 `[process_ok] 退出码 3`。
 **这三条都是进程级健康检查,不代表答案对。** 内容对不对是 v2 `judge` 的事。
 
+## 用 Codex 生图
+
+Codex 自带生图工具,用同一条 `xm run` 就能派出去。任务书写法、怎么把图收回来、
+模型档位和额度限制见 [references/imagegen.md](references/imagegen.md)。
+
 ## `xm judge` —— 匿名对照评判
 
 跑完 `xm run` 之后，把答卷匿名交给一个**没参赛**的 CLI 评，评完由 xm 揭盲。
